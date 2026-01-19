@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="toolbar">
+            <div class="tool-group">
+                <button id="brush-tool" class="tool-btn active" data-tool="brush">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                        <path d="M2 2l7.586 7.586"/>
+                        <circle cx="11" cy="11" r="2"/>
+                    </svg>
+                    Brush
+                </button>
+                <button id="eraser-tool" class="tool-btn" data-tool="eraser">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 20H8l-4-4 10-10 6 6-10 10z"/>
+                    </svg>
+                    Eraser
+                </button>
+            </div>
+
+            <div class="tool-group">
+                <label for="color-picker" class="color-label">Color:</label>
+                <input type="color" id="color-picker" value="#000000">
+            </div>
+
+            <div class="tool-group">
+                <label for="stroke-width">Size:</label>
+                <input type="range" id="stroke-width" min="1" max="50" value="5">
+                <span id="stroke-value">5</span>
+            </div>
+
+            <div class="tool-group">
+                <button id="undo-btn" class="action-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 7v6h6"/>
+                        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+                    </svg>
+                    Undo
+                </button>
+                <button id="redo-btn" class="action-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 7v6h-6"/>
+                        <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3-3"/>
+                    </svg>
+                    Redo
+                </button>
+            </div>
+
+            <div class="tool-group">
+                <button id="clear-btn" class="action-btn danger">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                    Clear
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="users-panel">
+                    <h3>Online Users</h3>
+                    <div id="users-list" class="users-list">
+                        <div class="user-item">
+                            <div class="user-color" style="background-color: #000000;"></div>
+                            <span>You</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="canvas-container">
+                <canvas id="drawing-canvas" width="1200" height="800"></canvas>
+                <canvas id="cursor-canvas" width="1200" height="800"></canvas>
+                <div id="status-indicator" class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span id="status-text">Connecting...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="room-info" class="room-info">
+        <div class="room-url">
+            <span>Room:</span>
+            <input type="text" id="room-url-input" readonly>
+            <button id="copy-url-btn">Copy Link</button>
+        </div>
+    </div>
+
+    <script src="canvas.js"></script>
+    <script src="websocket.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
